@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocab Master</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+h1 {
+  color: #60a5fa;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aab5c5;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 20px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.word {
+  font-size: 32px;
+  font-weight: bold;
+  color: #60a5fa;
+}
+
+.meaning {
+  font-size: 22px;
+  margin: 15px;
+}
+
+.example {
+  color: #cbd5e1;
+}
+
+button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 9px;
+  margin: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+#result {
+  text-align: center;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>VOCAB MASTER</h1>
+<p class="subtitle">Learn English Every Day!</p>
+
+<input
+  type="text"
+  id="search"
+  placeholder="Search a word..."
+  oninput="searchWord()"
+>
+
+<div class="card">
+  <div class="word" id="word">Apple</div>
+  <div class="meaning" id="meaning">Алим</div>
+  <p class="example" id="example">
+    I eat an apple.
+  </p>
+
+  <button onclick="nextWord()">Next Word</button>
+</div>
+
+<div class="card">
+  <h2>Vocabulary Quiz</h2>
+  <p id="question">What does Apple mean?</p>
+  <div id="answers"></div>
+  <p id="result"></p>
+  <button onclick="newQuiz()">Next Question</button>
+</div>
+
+<p id="progress" style="text-align:center">
+  Words learned: 0
+</p>
+
+</div>
+
+<script>
+const words = [
+  {word:"Apple", meaning:"Алим", example:"I eat an apple."},
+  {word:"Beautiful", meaning:"Үзэсгэлэнтэй", example:"The flower is beautiful."},
+  {word:"Brave", meaning:"Зоригтой", example:"He is a brave boy."},
+  {word:"Improve", meaning:"Сайжруулах", example:"I want to improve my English."},
+  {word:"Journey", meaning:"Аялал", example:"Life is a journey."},
+  {word:"Knowledge", meaning:"Мэдлэг", example:"Knowledge is important."},
+  {word:"Learn", meaning:"Сурах", example:"I learn English every day."},
+  {word:"Success", meaning:"Амжилт", example:"Work hard for success."},
+  {word:"Travel", meaning:"Аялах", example:"I love to travel."},
+  {word:"Wonderful", meaning:"Гайхалтай", example:"Today is wonderful."}
+];
+
+let current = 0;
+let learned = 0;
+
+function showWord() {
+  document.getElementById("word").textContent = words[current].word;
+  document.getElementById("meaning").textContent = words[current].meaning;
+  document.getElementById("example").textContent = words[current].example;
+}
+
+function nextWord() {
+  current = (current + 1) % words.length;
+  showWord();
+  learned++;
+  document.getElementById("progress").textContent =
+    "Words viewed: " + learned;
+}
+
+function searchWord() {
+  const value = document.getElementById("search").value.toLowerCase();
+  const found = words.findIndex(w =>
+    w.word.toLowerCase().includes(value)
+  );
+
+  if (found !== -1 && value !== "") {
+    current = found;
+    showWord();
+  }
+}
+
+function newQuiz() {
+  const q = Math.floor(Math.random() * words.length);
+  const correct = words[q];
+
+  document.getElementById("question").textContent =
+    "What does " + correct.word + " mean?";
+
+  document.getElementById("result").textContent = "";
+
+  const answers = [correct.meaning];
+
+  while (answers.length < 3) {
+    const random = words[Math.floor(Math.random() * words.length)].meaning;
+    if (!answers.includes(random)) answers.push(random);
+  }
+
+  answers.sort(() => Math.random() - 0.5);
+
+  document.getElementById("answers").innerHTML = "";
+
+  answers.forEach(answer => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+
+    btn.onclick = () => {
+      document.getElementById("result").textContent =
+        answer === correct.meaning ? "Correct! Great job!" : "Try again!";
+    };
+
+    document.getElementById("answers").appendChild(btn);
+  });
+}
+
+showWord();
+newQuiz();
+</script>
+
+</body>
+</html>
